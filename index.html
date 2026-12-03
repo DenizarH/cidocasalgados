@@ -11,7 +11,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
-<!-- META PIXEL / GOOGLE TAG: cole aqui o código de acompanhamento do anúncio (head). -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '890825125536238');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=890825125536238&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <style>
 :root{--red:#dd0203;--deep:#8f0a12;--gold:#ffd600;--paper:#fffdf6;--ink:#2a0a0c;--wa:#128c4a;--wa-hi:#16a35a}
 *{box-sizing:border-box;margin:0}
@@ -112,8 +128,8 @@ footer{text-align:center;font-size:.9rem;color:#6b3b3e;padding:22px 0 6px}
 <div class="sticky"><a class="btn" id="cta-sticky" href="https://api.whatsapp.com/send/?phone=5512992340207&text=Quero+saber+mais&type=phone_number&app_absent=0" rel="noopener"><svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.02 12.02 0 0 0 3.87.63C22.66 28.06 28 22.68 28 16.05 28 9.4 22.68 3 16.04 3zm0 22.04c-1.2 0-2.38-.2-3.5-.6l-.5-.18-4.85.93.95-4.72-.2-.5a9.9 9.9 0 0 1-1.5-5.3c0-5.46 4.46-9.9 9.95-9.9 5.46 0 9.9 4.44 9.9 9.9 0 5.5-4.44 10.37-10.25 10.37zm5.6-7.4c-.3-.15-1.8-.9-2.08-1-.28-.1-.48-.15-.68.15-.2.3-.78 1-.96 1.2-.18.2-.35.22-.65.07-.3-.15-1.28-.47-2.43-1.5-.9-.8-1.5-1.8-1.68-2.1-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.65-.93-2.25-.25-.6-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.72.3 1.28.5 1.7.63.72.23 1.37.2 1.88.12.58-.08 1.8-.74 2.05-1.45.25-.7.25-1.32.18-1.45-.08-.12-.28-.2-.58-.35z"/></svg><span>Pedir pelo WhatsApp</span></a></div>
 
 <script>
-// Evento de conversão: descomente se usar Meta Pixel.
-// document.querySelectorAll('a.btn').forEach(a=>a.addEventListener('click',()=>{ if(window.fbq) fbq('track','Lead'); }));
+// Evento de conversão: cada clique no botão de WhatsApp conta como Lead no Meta Pixel.
+document.querySelectorAll('a.btn').forEach(function(a){a.addEventListener('click',function(){if(window.fbq)fbq('track','Lead');});});
 </script>
 </body>
 </html>
