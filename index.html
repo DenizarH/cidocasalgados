@@ -73,6 +73,20 @@ footer{text-align:center;font-size:.9rem;color:#6b3b3e;padding:22px 0 6px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,253,246,.96);backdrop-filter:blur(6px);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 18px rgba(80,0,0,.15)}
 .sticky .btn{max-width:520px;margin:0 auto;font-size:1.25rem;padding:15px 20px}
 @media (prefers-reduced-motion:reduce){.pulse::after{animation:none;display:none}html{scroll-behavior:auto}}
+
+/* Política de privacidade */
+.privacy-link{display:inline-block;margin-top:10px;color:var(--deep);font-weight:800;text-decoration:underline;text-underline-offset:3px;background:none;border:0;font:inherit;cursor:pointer;padding:6px 10px}
+.privacy-overlay{position:fixed;inset:0;z-index:1000;background:rgba(25,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px}
+.privacy-overlay.open{display:flex}
+.privacy-dialog{position:relative;background:#fffdf6;color:var(--ink);width:min(100%,620px);max-height:min(85vh,760px);overflow:auto;border-radius:20px;padding:26px 22px;box-shadow:0 18px 60px rgba(0,0,0,.35);text-align:left}
+.privacy-dialog h2{padding-right:38px;margin-bottom:12px}
+.privacy-dialog h3{font-family:"Baloo 2","Nunito",sans-serif;color:var(--deep);font-size:1.15rem;margin:20px 0 6px}
+.privacy-dialog p,.privacy-dialog li{font-size:.96rem;margin:7px 0}
+.privacy-dialog ul{padding-left:22px}
+.privacy-close{position:sticky;float:right;top:0;margin:-10px -8px 4px 12px;border:0;border-radius:50%;width:38px;height:38px;background:var(--red);color:white;font-size:1.5rem;cursor:pointer}
+.privacy-dialog a{color:var(--deep);overflow-wrap:anywhere}
+body.privacy-open{overflow:hidden}
+
 </style>
 </head>
 <body>
@@ -123,7 +137,48 @@ footer{text-align:center;font-size:.9rem;color:#6b3b3e;padding:22px 0 6px}
   </section>
 </main>
 
-<footer>Cidoca Salgados · Jacareí - SP</footer>
+<footer>
+  Cidoca Salgados · Jacareí - SP<br>
+  <button class="privacy-link" type="button" id="open-privacy">Política de Privacidade</button>
+</footer>
+
+<div class="privacy-overlay" id="privacy-modal" aria-hidden="true">
+  <section class="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <button class="privacy-close" type="button" id="close-privacy" aria-label="Fechar">×</button>
+    <h2 id="privacy-title">Política de Privacidade</h2>
+    <p><strong>Última atualização: 4 de dezembro de 2026.</strong></p>
+    <p>Esta política explica como o site da Cidoca Salgados trata informações durante sua navegação e quando você entra em contato para fazer um pedido.</p>
+
+    <h3>1. Responsável pelo tratamento</h3>
+    <p>O site é destinado à divulgação dos produtos da Cidoca Salgados, em Jacareí - SP. Para completar esta identificação, o responsável pelo negócio deve inserir aqui seu nome completo ou razão social e um canal de contato para assuntos relacionados à privacidade e à proteção de dados.</p>
+
+    <h3>2. Informações coletadas</h3>
+    <p>Este site não possui formulário próprio de cadastro ou pagamento. Durante a navegação, podem ser tratados dados técnicos, como endereço IP, tipo de navegador, dispositivo, páginas acessadas e interações com os botões, conforme os recursos de medição utilizados.</p>
+    <p>Se você iniciar uma conversa pelo WhatsApp, as informações que decidir enviar — como nome, telefone, endereço de entrega e detalhes do pedido — serão tratadas para responder sua solicitação, organizar a encomenda e realizar a entrega, quando aplicável.</p>
+
+    <h3>3. Meta Pixel e métricas</h3>
+    <p>O site utiliza o Meta Pixel, ferramenta da Meta, para medir visitas e ações realizadas na página, como cliques nos botões de contato. Essa tecnologia pode utilizar cookies ou identificadores semelhantes e transmitir informações de navegação à Meta, que poderá tratá-las conforme sua própria política.</p>
+    <p>Saiba mais: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da Meta</a>.</p>
+
+    <h3>4. WhatsApp</h3>
+    <p>Ao clicar nos botões de contato, você será direcionado ao WhatsApp. A conversa e os dados enviados serão tratados também pela WhatsApp/Meta, de acordo com os termos e a política do serviço. Consulte a <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Política de Privacidade do WhatsApp</a>.</p>
+
+    <h3>5. Cookies e tecnologias semelhantes</h3>
+    <p>O Meta Pixel pode utilizar cookies e tecnologias semelhantes para mensuração e publicidade. Seu navegador também pode permitir o gerenciamento ou bloqueio de cookies. A desativação de certos recursos pode afetar a medição de resultados.</p>
+
+    <h3>6. Compartilhamento</h3>
+    <p>Informações podem ser compartilhadas com fornecedores de tecnologia envolvidos no funcionamento do site e com as plataformas Meta/WhatsApp, na medida necessária às finalidades descritas nesta política ou conforme as configurações desses serviços. Não vendemos dados pessoais.</p>
+
+    <h3>7. Segurança e armazenamento</h3>
+    <p>São adotadas medidas razoáveis para proteger as informações sob nosso controle. Os dados de pedidos e conversas são mantidos pelo período necessário ao atendimento, cumprimento de obrigações legais e exercício regular de direitos.</p>
+
+    <h3>8. Seus direitos</h3>
+    <p>Nos termos da Lei Geral de Proteção de Dados (LGPD), você pode solicitar, quando aplicável, confirmação do tratamento, acesso, correção, anonimização, bloqueio, eliminação, portabilidade e informações sobre compartilhamento, além de revogar consentimento quando essa for a base legal utilizada.</p>
+
+    <h3>9. Alterações e contato</h3>
+    <p>Esta política pode ser atualizada para refletir mudanças no site ou nas práticas de tratamento. Para exercer seus direitos ou tirar dúvidas, entre em contato pelo WhatsApp: <a href="https://api.whatsapp.com/send/?phone=5512992340207" target="_blank" rel="noopener noreferrer">(12) 99234-0207</a>.</p>
+  </section>
+</div>
 
 <div class="sticky"><a class="btn" id="cta-sticky" href="https://api.whatsapp.com/send/?phone=5512992340207&text=Quero+saber+mais&type=phone_number&app_absent=0" rel="noopener"><svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.4 3 4 8.38 4 15.01c0 2.12.55 4.19 1.6 6.01L4 29l8.17-1.57a12.02 12.02 0 0 0 3.87.63C22.66 28.06 28 22.68 28 16.05 28 9.4 22.68 3 16.04 3zm0 22.04c-1.2 0-2.38-.2-3.5-.6l-.5-.18-4.85.93.95-4.72-.2-.5a9.9 9.9 0 0 1-1.5-5.3c0-5.46 4.46-9.9 9.95-9.9 5.46 0 9.9 4.44 9.9 9.9 0 5.5-4.44 10.37-10.25 10.37zm5.6-7.4c-.3-.15-1.8-.9-2.08-1-.28-.1-.48-.15-.68.15-.2.3-.78 1-.96 1.2-.18.2-.35.22-.65.07-.3-.15-1.28-.47-2.43-1.5-.9-.8-1.5-1.8-1.68-2.1-.17-.3-.02-.46.13-.6.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.65-.93-2.25-.25-.6-.5-.5-.68-.5h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.1 3.2 5.1 4.5.72.3 1.28.5 1.7.63.72.23 1.37.2 1.88.12.58-.08 1.8-.74 2.05-1.45.25-.7.25-1.32.18-1.45-.08-.12-.28-.2-.58-.35z"/></svg><span>Pedir pelo WhatsApp</span></a></div>
 
@@ -131,5 +186,36 @@ footer{text-align:center;font-size:.9rem;color:#6b3b3e;padding:22px 0 6px}
 // Evento de conversão: cada clique no botão de WhatsApp conta como Lead no Meta Pixel.
 document.querySelectorAll('a.btn').forEach(function(a){a.addEventListener('click',function(){if(window.fbq)fbq('track','Lead');});});
 </script>
+
+<script>
+(function(){
+  var modal = document.getElementById('privacy-modal');
+  var openButton = document.getElementById('open-privacy');
+  var closeButton = document.getElementById('close-privacy');
+
+  function openPrivacy(){
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.classList.add('privacy-open');
+    closeButton.focus();
+  }
+  function closePrivacy(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.classList.remove('privacy-open');
+    openButton.focus();
+  }
+
+  openButton.addEventListener('click', openPrivacy);
+  closeButton.addEventListener('click', closePrivacy);
+  modal.addEventListener('click', function(event){
+    if(event.target === modal) closePrivacy();
+  });
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape' && modal.classList.contains('open')) closePrivacy();
+  });
+})();
+</script>
+
 </body>
 </html>
